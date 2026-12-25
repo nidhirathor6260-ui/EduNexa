@@ -36,15 +36,15 @@ export default function AuthLayout({ title, subtitle, children }) {
         <div className="relative z-10">
           <div className="flex items-center justify-between gap-4">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="h-9 w-9 rounded-xl bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold text-lg font-[Manrope]">
-                E
+              <span className="h-9 w-9 rounded-xl bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold text-xs font-[Manrope]">
+                ABES
               </span>
               <div className="leading-tight">
-                <span className="block text-lg font-bold tracking-tight font-[Manrope] text-[#FFFDF7]">
-                  EduNexa College
+                <span className="block text-base font-bold tracking-tight font-[Manrope] text-[#FFFDF7]">
+                  ABES Engineering College
                 </span>
-                <span className="block text-[10px] uppercase tracking-[0.16em] text-[#F7F4ED]/65">
-                  Academic Portal
+                <span className="block text-[10px] uppercase tracking-[0.14em] text-[#F7F4ED]/65">
+                  Ghaziabad &middot; Academic Portal
                 </span>
               </div>
             </Link>

@@ -1,18 +1,18 @@
-# EduNexa College
+# ABES Engineering College — Academic Portal
 
-Official academic website and student-faculty portal for **EduNexa College**.
+Official web platform and student-faculty academic portal for **ABES Engineering College, Ghaziabad** (Affiliated to Dr. A.P.J. Abdul Kalam Technical University, Lucknow · NAAC 'A' Grade · AICTE Approved).
 
 ## Academic Portals
 
-- **Student Portal**: Course enrollment, semester schedules, attendance records, and academic standing.
-- **Faculty Portal**: Course management, class rosters, attendance tracking, and grade submission.
-- **Administration & Registrar**: Institution-wide oversight, department records, and academic calendar management.
+- **Student Portal**: Semester registration, AKTU examination schedules, attendance tracking, and academic records.
+- **Faculty Portal**: Course management, class rosters, internal assessment, and student advising.
+- **Administration & Registrar**: Institutional oversight, departmental administration, and academic calendar controls.
 
 ## Project Structure
 
 ```text
 EduNexa/
-├── frontend/          # College website and academic portal UI
+├── frontend/          # ABES Engineering College website and portal UI
 ├── backend/           # Portal API and authentication services
 ├── .gitignore
 └── README.md
@@ -28,7 +28,7 @@ npm install
 npm run dev
 ```
 
-### College Website & Portal UI
+### Website & Portal UI
 ```bash
 cd frontend
 cp .env.example .env

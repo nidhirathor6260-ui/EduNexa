@@ -74,7 +74,7 @@ export default function LoginPage() {
   return (
     <AuthLayout
       title="Portal Sign In"
-      subtitle="Sign in with your EduNexa College email and password."
+      subtitle="Sign in with your ABES Engineering College email and password."
     >
       <Card>
         <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -85,7 +85,7 @@ export default function LoginPage() {
             name="email"
             type="email"
             label="Institutional Email"
-            placeholder="name@edunexa.edu"
+            placeholder="name@abes.ac.in"
             icon={Mail}
             value={formData.email}
             onChange={handleChange}

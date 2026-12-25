@@ -21,7 +21,7 @@ app.get('/api/health', (req, res) => {
   const dbStatus = getDbStatus();
   res.status(200).json({
     success: true,
-    service: 'EduNexa College Portal',
+    service: 'ABES Engineering College Portal',
     status: 'healthy',
     database: dbStatus,
     timestamp: new Date().toISOString(),

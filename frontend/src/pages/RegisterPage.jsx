@@ -100,7 +100,7 @@ export default function RegisterPage() {
   return (
     <AuthLayout
       title="Portal Registration"
-      subtitle="Activate your EduNexa College account as a Student or Faculty member."
+      subtitle="Activate your ABES Engineering College account as a Student or Faculty member."
     >
       <Card>
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -161,7 +161,7 @@ export default function RegisterPage() {
             name="email"
             type="email"
             label="Institutional Email"
-            placeholder="name@edunexa.edu"
+            placeholder="name@abes.ac.in"
             icon={Mail}
             value={formData.email}
             onChange={handleChange}

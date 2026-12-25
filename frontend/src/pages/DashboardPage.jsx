@@ -75,11 +75,11 @@ export default function DashboardPage() {
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link to="/" className="flex items-center gap-2.5">
-              <span className="h-8 w-8 rounded-lg bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope]">
-                E
+              <span className="h-8 w-8 rounded-lg bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope] text-xs">
+                ABES
               </span>
               <span className="text-lg font-bold font-[Manrope] tracking-tight">
-                EduNexa College
+                ABES Engineering College
               </span>
             </Link>
             <Link

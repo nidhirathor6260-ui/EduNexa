@@ -1,49 +1,50 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  BookOpen,
+  Award,
+  Building2,
   Calendar,
-  Compass,
-  FlaskConical,
+  Cpu,
   GraduationCap,
   Landmark,
   Mail,
   MapPin,
+  Settings,
   Users,
 } from 'lucide-react';
 import Card from '../components/ui/Card.jsx';
 import Button from '../components/ui/Button.jsx';
 
 const STATS = [
-  { value: '45+', label: 'Degree Programs' },
-  { value: '12:1', label: 'Student-Faculty Ratio' },
-  { value: '94%', label: 'Graduate Placement' },
-  { value: '18', label: 'Research Centers' },
+  { value: '2000', label: 'Year Established' },
+  { value: 'NAAC A', label: 'Accredited Grade' },
+  { value: 'AKTU', label: 'Lucknow Affiliated' },
+  { value: 'NBA', label: 'Accredited Programs' },
 ];
 
-const SCHOOLS = [
+const DEPARTMENTS = [
   {
-    icon: Compass,
-    title: 'School of Engineering & Computing',
-    programs: 'Computer Science, Data Systems, Electrical & Civil Engineering',
+    icon: Cpu,
+    title: 'Computer Science & Engineering',
+    programs: 'B.Tech (CSE, CSE-AIML, CSE-Data Science) & M.Tech (CSE)',
     accent: 'bg-[#C76D4E]/12 text-[#C76D4E]',
   },
   {
-    icon: BookOpen,
-    title: 'School of Humanities & Social Sciences',
-    programs: 'Literature, History, Psychology, Public Policy & Economics',
+    icon: Building2,
+    title: 'Electronics & Electrical Engineering',
+    programs: 'B.Tech in ECE, Electrical & Computer Engineering & M.Tech (ECE)',
     accent: 'bg-[#89977A]/18 text-[#49553E]',
   },
   {
-    icon: Landmark,
-    title: 'School of Business & Management',
-    programs: 'Finance, Organizational Leadership, Analytics & Entrepreneurship',
+    icon: Settings,
+    title: 'Mechanical Engineering',
+    programs: 'B.Tech in Mechanical Engineering (NBA Accredited) & Applied Labs',
     accent: 'bg-[#D5AD61]/22 text-[#7A5B1F]',
   },
   {
-    icon: FlaskConical,
-    title: 'School of Natural & Life Sciences',
-    programs: 'Biotechnology, Environmental Science, Physics & Mathematics',
+    icon: Landmark,
+    title: 'Computer Applications & Management',
+    programs: 'BCA, MCA & Master of Business Administration (MBA)',
     accent: 'bg-[#34372F]/10 text-[#34372F]',
   },
 ];
@@ -51,18 +52,18 @@ const SCHOOLS = [
 const NOTICES = [
   {
     date: 'Aug 15, 2026',
-    category: 'Admissions',
-    title: 'Fall 2026 Undergraduate & Postgraduate Enrollment Closes',
+    category: 'AKTU / Admissions',
+    title: 'B.Tech, MCA & MBA Fall 2026 Reporting & Document Verification',
   },
   {
     date: 'Sep 02, 2026',
     category: 'Academic Calendar',
-    title: 'Orientation Week & Faculty Advising Sessions Begin',
+    title: 'Odd Semester Orientation & Departmental Induction Program',
   },
   {
     date: 'Sep 18, 2026',
-    category: 'Research',
-    title: 'Annual Interdisciplinary Undergraduate Research Symposium',
+    category: 'Research & Innovation',
+    title: 'ABES Annual Technical & Engineering Project Symposium',
   },
 ];
 
@@ -71,42 +72,41 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#F7F4ED] text-[#252622] flex flex-col">
       {/* Top Academic Notice Strip */}
       <div className="bg-[#34372F] text-[#F7F4ED] text-xs py-2 px-4 text-center tracking-wide">
-        Fall 2026 Admissions Open &middot; Returning students may sign in to the{' '}
+        Affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow &middot; AICTE Approved &middot;{' '}
         <Link to="/login" className="underline decoration-[#D5AD61] underline-offset-4 hover:text-[#D5AD61]">
-          Academic Portal
-        </Link>{' '}
-        for course registration.
+          ABES Academic Portal
+        </Link>
       </div>
 
       {/* College Header */}
       <header className="border-b border-[#E5E0D5] bg-[#FFFDF7]/90 backdrop-blur-sm sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <span className="h-9 w-9 rounded-xl bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope] text-lg">
-              E
+            <span className="h-9 w-9 rounded-xl bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope] text-sm tracking-tight">
+              ABES
             </span>
             <div className="leading-tight">
               <span className="block text-base font-bold font-[Manrope] tracking-tight text-[#252622]">
-                EduNexa College
+                ABES Engineering College
               </span>
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-[#6E6E66]">
-                Est. 1998
+              <span className="block text-[10px] uppercase tracking-[0.14em] text-[#6E6E66]">
+                Ghaziabad &middot; Est. 2000
               </span>
             </div>
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#6E6E66]">
             <a href="#academics" className="hover:text-[#252622] transition-colors">
-              Academics
+              Departments
             </a>
             <a href="#admissions" className="hover:text-[#252622] transition-colors">
               Admissions
             </a>
             <a href="#notices" className="hover:text-[#252622] transition-colors">
-              Campus Notices
+              Notices
             </a>
             <a href="#contact" className="hover:text-[#252622] transition-colors">
-              Contact
+              Campus
             </a>
           </nav>
 
@@ -118,7 +118,7 @@ export default function HomePage() {
             </Link>
             <Link to="/register">
               <Button variant="primary" size="sm">
-                New Student / Faculty
+                Student / Faculty Register
               </Button>
             </Link>
           </div>
@@ -131,27 +131,27 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#89977A]/16 text-[#49553E] text-xs font-semibold tracking-wide uppercase">
-                <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                Accredited Institution of Higher Learning
+                <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                NAAC &apos;A&apos; Grade &middot; NBA Accredited Programs
               </span>
               <h1 className="mt-5 text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-[#252622] leading-[1.1]">
-                Where rigorous inquiry meets purposeful scholarship.
+                Engineering excellence rooted in innovation and discipline.
               </h1>
               <p className="mt-5 text-base sm:text-lg text-[#6E6E66] leading-relaxed max-w-xl">
-                EduNexa College brings together dedicated faculty, interdisciplinary
-                degree programs, and a vibrant residential campus designed to
-                prepare thoughtful leaders for a changing world.
+                Located along NH-09 in Ghaziabad, ABES Engineering College
+                nurtures industry-ready engineers, researchers, and management
+                professionals under Dr. A.P.J. Abdul Kalam Technical University.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link to="/login">
                   <Button variant="primary" size="lg">
-                    Access Academic Portal
+                    Access ABES Portal
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
                 </Link>
                 <a href="#academics">
                   <Button variant="outline" size="lg">
-                    Explore Programs
+                    Explore Departments
                   </Button>
                 </a>
               </div>
@@ -160,14 +160,14 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <div className="bg-[#34372F] text-[#F7F4ED] rounded-2xl p-8 border border-[#252622] shadow-[0_12px_32px_-8px_rgba(37,38,34,0.18)]">
                 <p className="text-xs uppercase tracking-[0.18em] text-[#D5AD61] font-semibold">
-                  Campus Snapshot
+                  Institution Highlights
                 </p>
                 <h2 className="mt-2 text-2xl font-bold text-[#FFFDF7]">
-                  Fall 2026 Academic Term
+                  ABES Engineering College
                 </h2>
                 <p className="mt-3 text-sm text-[#F7F4ED]/75 leading-relaxed">
-                  Students and faculty can register for portal access to view
-                  course schedules, departmental advisories, and term announcements.
+                  Students and faculty members can sign in to access semester
+                  enrollments, departmental circulars, and academic records.
                 </p>
                 <div className="mt-6 pt-6 border-t border-[#F7F4ED]/12 grid grid-cols-2 gap-5">
                   {STATS.map((item) => (
@@ -186,24 +186,24 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Academic Schools */}
+        {/* Academic Departments */}
         <section id="academics" className="border-t border-[#E5E0D5] bg-[#FFFDF7]/60 py-16 sm:py-20">
           <div className="max-w-6xl mx-auto px-6">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C76D4E]">
-                Academics
+                Academic Departments
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight">
-                Four Schools, One Intellectual Community
+                Undergraduate &amp; Postgraduate Programs
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#6E6E66]">
-                Undergraduate and graduate curricula built around mentored research,
-                seminar discussions, and practical fieldwork.
+                AICTE-approved engineering, computer applications, and management
+                programs focused on technical rigor and practical problem solving.
               </p>
             </div>
 
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {SCHOOLS.map(({ icon: Icon, title, programs, accent }) => (
+              {DEPARTMENTS.map(({ icon: Icon, title, programs, accent }) => (
                 <Card key={title} padding="p-6">
                   <div className="flex items-start gap-4">
                     <div className={`h-11 w-11 rounded-xl flex items-center justify-center shrink-0 ${accent}`}>
@@ -227,20 +227,20 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#89977A]">
-                Admissions &amp; Portal
+                Admissions &amp; Campus Portal
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight">
-                Begin Your Journey at EduNexa
+                Join ABES Engineering College
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#6E6E66] leading-relaxed">
-                Whether you are an incoming scholar or a visiting faculty member,
-                create your institutional portal account to access academic
-                resources and onboarding checklists.
+                Incoming students and faculty members can activate their
+                institutional portal account to access semester timetables,
+                departmental notices, and academic resources.
               </p>
               <div className="mt-6 flex items-center gap-3">
                 <Link to="/register">
                   <Button variant="secondary" size="md">
-                    Register for Portal
+                    Activate Portal Account
                   </Button>
                 </Link>
                 <Link to="/login">
@@ -256,13 +256,16 @@ export default function HomePage() {
                 <div className="flex items-center justify-between pb-4 border-b border-[#E5E0D5]">
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-[#C76D4E]" aria-hidden="true" />
-                    <h3 className="text-base font-semibold">Campus Notices &amp; Dates</h3>
+                    <h3 className="text-base font-semibold">Campus Circulars &amp; Dates</h3>
                   </div>
                   <span className="text-xs text-[#6E6E66]">Registrar Office</span>
                 </div>
                 <ul className="divide-y divide-[#E5E0D5]">
                   {NOTICES.map((notice) => (
-                    <li key={notice.title} className="py-4 first:pt-4 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <li
+                      key={notice.title}
+                      className="py-4 first:pt-4 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    >
                       <div>
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C76D4E]">
                           {notice.category}
@@ -288,34 +291,34 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="h-8 w-8 rounded-lg bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope]">
-                E
+              <span className="h-8 w-8 rounded-lg bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope] text-xs">
+                ABES
               </span>
               <span className="text-lg font-bold font-[Manrope] text-[#FFFDF7]">
-                EduNexa College
+                ABES Engineering College
               </span>
             </div>
             <p className="mt-3 text-xs text-[#F7F4ED]/70 leading-relaxed max-w-xs">
-              Committed to academic rigor, inclusive community, and lifelong
-              intellectual curiosity since 1998.
+              Affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU),
+              Lucknow. Accredited with NAAC &apos;A&apos; Grade.
             </p>
           </div>
 
           <div className="text-xs space-y-2.5 text-[#F7F4ED]/80">
             <p className="font-semibold text-[#FFFDF7] uppercase tracking-wider text-[11px]">
-              Campus &amp; Registrar
+              Campus Address &amp; Registrar
             </p>
             <p className="flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-[#D5AD61]" aria-hidden="true" />
-              240 University Avenue, Academic District
+              <MapPin className="h-3.5 w-3.5 text-[#D5AD61] shrink-0" aria-hidden="true" />
+              19th KM Stone, NH-09, Ghaziabad, Uttar Pradesh
             </p>
             <p className="flex items-center gap-2">
-              <Mail className="h-3.5 w-3.5 text-[#D5AD61]" aria-hidden="true" />
-              admissions@edunexa.edu
+              <Mail className="h-3.5 w-3.5 text-[#D5AD61] shrink-0" aria-hidden="true" />
+              admissions@abes.ac.in
             </p>
             <p className="flex items-center gap-2">
-              <Users className="h-3.5 w-3.5 text-[#D5AD61]" aria-hidden="true" />
-              Office Hours: Mon – Fri, 9:00 AM – 5:00 PM
+              <Users className="h-3.5 w-3.5 text-[#D5AD61] shrink-0" aria-hidden="true" />
+              Office Hours: Mon – Sat, 9:00 AM – 5:00 PM
             </p>
           </div>
 
@@ -325,7 +328,7 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col gap-1.5">
               <a href="#academics" className="hover:text-[#D5AD61] transition-colors">
-                Academic Schools
+                Academic Departments
               </a>
               <Link to="/login" className="hover:text-[#D5AD61] transition-colors">
                 Student &amp; Faculty Portal
@@ -337,7 +340,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="border-t border-[#F7F4ED]/10 py-4 px-6 text-center text-[11px] text-[#F7F4ED]/60">
-          &copy; {new Date().getFullYear()} EduNexa College. All rights reserved.
+          &copy; {new Date().getFullYear()} ABES Engineering College, Ghaziabad. All rights reserved.
         </div>
       </footer>
     </div>

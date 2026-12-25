@@ -1,6 +1,13 @@
 import { Router } from 'express';
 import { body } from 'express-validator';
-import { register, PUBLIC_ROLES } from '../controllers/authController.js';
+import {
+  register,
+  login,
+  logout,
+  getMe,
+  PUBLIC_ROLES,
+} from '../controllers/authController.js';
+import { protect } from '../middleware/authMiddleware.js';
 import { handleValidationErrors } from '../middleware/validateMiddleware.js';
 
 const router = Router();
@@ -37,6 +44,20 @@ const registerValidation = [
     }),
 ];
 
+const loginValidation = [
+  body('email')
+    .trim()
+    .notEmpty()
+    .withMessage('Email address is required.')
+    .isEmail()
+    .withMessage('Please provide a valid email address.')
+    .normalizeEmail(),
+  body('password').notEmpty().withMessage('Password is required.'),
+];
+
 router.post('/register', registerValidation, handleValidationErrors, register);
+router.post('/login', loginValidation, handleValidationErrors, login);
+router.post('/logout', logout);
+router.get('/me', protect, getMe);
 
 export default router;

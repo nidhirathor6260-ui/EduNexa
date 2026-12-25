@@ -73,8 +73,8 @@ export default function LoginPage() {
 
   return (
     <AuthLayout
-      title="Welcome back"
-      subtitle="Sign in to access your EduNexa academic workspace."
+      title="Portal Sign In"
+      subtitle="Sign in with your EduNexa College email and password."
     >
       <Card>
         <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -84,8 +84,8 @@ export default function LoginPage() {
             id="email"
             name="email"
             type="email"
-            label="Email address"
-            placeholder="you@institution.edu"
+            label="Institutional Email"
+            placeholder="name@edunexa.edu"
             icon={Mail}
             value={formData.email}
             onChange={handleChange}
@@ -119,12 +119,12 @@ export default function LoginPage() {
         </form>
 
         <div className="mt-6 pt-6 border-t border-[#E5E0D5] text-center text-sm text-[#6E6E66]">
-          New to EduNexa?{' '}
+          New student or faculty member?{' '}
           <Link
             to="/register"
             className="font-semibold text-[#C76D4E] hover:text-[#B55D3F] transition-colors"
           >
-            Create an account
+            Register for portal access
           </Link>
         </div>
       </Card>

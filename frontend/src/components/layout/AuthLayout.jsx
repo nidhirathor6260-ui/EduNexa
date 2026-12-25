@@ -1,27 +1,28 @@
-import { BookOpen, GraduationCap, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, BookOpen, CalendarDays, GraduationCap } from 'lucide-react';
 
 const HIGHLIGHTS = [
   {
     icon: GraduationCap,
-    title: 'Student-Centered Records',
-    description: 'Clear academic profiles, enrollment tracking, and progress insights.',
+    title: 'Course Registration & Records',
+    description: 'Access semester enrollments, transcripts, and academic standing.',
   },
   {
     icon: BookOpen,
-    title: 'Streamlined Teaching',
-    description: 'Focused workflows for attendance, coursework, and grading.',
+    title: 'Faculty & Departmental Hub',
+    description: 'Syllabi, class rosters, attendance logs, and advising schedules.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Role-Based Governance',
-    description: 'Dedicated permissions for Administrators, Teachers, and Students.',
+    icon: CalendarDays,
+    title: 'Academic Calendar & Notices',
+    description: 'Stay informed on examination dates, deadlines, and campus events.',
   },
 ];
 
 export default function AuthLayout({ title, subtitle, children }) {
   return (
     <div className="min-h-screen bg-[#F7F4ED] text-[#252622] flex flex-col lg:flex-row">
-      {/* Editorial Brand Panel */}
+      {/* College Brand Panel */}
       <aside className="lg:w-[44%] xl:w-[42%] bg-[#34372F] text-[#F7F4ED] p-8 sm:p-12 lg:p-14 flex flex-col justify-between relative overflow-hidden">
         <div
           className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full border border-[#F7F4ED]/10"
@@ -33,25 +34,40 @@ export default function AuthLayout({ title, subtitle, children }) {
         />
 
         <div className="relative z-10">
-          <div className="inline-flex items-center gap-2.5">
-            <span className="h-9 w-9 rounded-xl bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold text-lg font-[Manrope]">
-              E
-            </span>
-            <span className="text-xl font-bold tracking-tight font-[Manrope] text-[#FFFDF7]">
-              EduNexa
-            </span>
+          <div className="flex items-center justify-between gap-4">
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <span className="h-9 w-9 rounded-xl bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold text-lg font-[Manrope]">
+                E
+              </span>
+              <div className="leading-tight">
+                <span className="block text-lg font-bold tracking-tight font-[Manrope] text-[#FFFDF7]">
+                  EduNexa College
+                </span>
+                <span className="block text-[10px] uppercase tracking-[0.16em] text-[#F7F4ED]/65">
+                  Academic Portal
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs text-[#F7F4ED]/75 hover:text-[#D5AD61] transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              College Home
+            </Link>
           </div>
 
           <div className="mt-10 lg:mt-16 max-w-md">
             <p className="text-xs uppercase tracking-[0.2em] text-[#D5AD61] font-semibold mb-3">
-              Academic Administration
+              Student &amp; Faculty Gateway
             </p>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#FFFDF7] leading-[1.15]">
-              Calm, structured clarity for modern institutions.
+              Your campus academic life, in one place.
             </h1>
             <p className="mt-4 text-sm sm:text-base text-[#F7F4ED]/75 leading-relaxed">
-              Manage students, faculty, and academic operations from one unified,
-              thoughtfully crafted workspace.
+              Sign in with your institutional credentials to view coursework,
+              semester schedules, and official college notices.
             </p>
           </div>
         </div>

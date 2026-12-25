@@ -17,7 +17,7 @@ const ROLE_OPTIONS = [
   },
   {
     value: 'Teacher',
-    label: 'Teacher',
+    label: 'Faculty',
     description: 'Manage classes, attendance, and grading',
     icon: BookOpen,
   },
@@ -99,8 +99,8 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout
-      title="Create your account"
-      subtitle="Join EduNexa as a Student or Teacher to get started."
+      title="Portal Registration"
+      subtitle="Activate your EduNexa College account as a Student or Faculty member."
     >
       <Card>
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -160,8 +160,8 @@ export default function RegisterPage() {
             id="email"
             name="email"
             type="email"
-            label="Email address"
-            placeholder="you@institution.edu"
+            label="Institutional Email"
+            placeholder="name@edunexa.edu"
             icon={Mail}
             value={formData.email}
             onChange={handleChange}

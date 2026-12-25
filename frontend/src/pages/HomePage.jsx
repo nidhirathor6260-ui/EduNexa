@@ -1,95 +1,345 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpenCheck, Users, Layers } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Compass,
+  FlaskConical,
+  GraduationCap,
+  Landmark,
+  Mail,
+  MapPin,
+  Users,
+} from 'lucide-react';
 import Card from '../components/ui/Card.jsx';
 import Button from '../components/ui/Button.jsx';
+
+const STATS = [
+  { value: '45+', label: 'Degree Programs' },
+  { value: '12:1', label: 'Student-Faculty Ratio' },
+  { value: '94%', label: 'Graduate Placement' },
+  { value: '18', label: 'Research Centers' },
+];
+
+const SCHOOLS = [
+  {
+    icon: Compass,
+    title: 'School of Engineering & Computing',
+    programs: 'Computer Science, Data Systems, Electrical & Civil Engineering',
+    accent: 'bg-[#C76D4E]/12 text-[#C76D4E]',
+  },
+  {
+    icon: BookOpen,
+    title: 'School of Humanities & Social Sciences',
+    programs: 'Literature, History, Psychology, Public Policy & Economics',
+    accent: 'bg-[#89977A]/18 text-[#49553E]',
+  },
+  {
+    icon: Landmark,
+    title: 'School of Business & Management',
+    programs: 'Finance, Organizational Leadership, Analytics & Entrepreneurship',
+    accent: 'bg-[#D5AD61]/22 text-[#7A5B1F]',
+  },
+  {
+    icon: FlaskConical,
+    title: 'School of Natural & Life Sciences',
+    programs: 'Biotechnology, Environmental Science, Physics & Mathematics',
+    accent: 'bg-[#34372F]/10 text-[#34372F]',
+  },
+];
+
+const NOTICES = [
+  {
+    date: 'Aug 15, 2026',
+    category: 'Admissions',
+    title: 'Fall 2026 Undergraduate & Postgraduate Enrollment Closes',
+  },
+  {
+    date: 'Sep 02, 2026',
+    category: 'Academic Calendar',
+    title: 'Orientation Week & Faculty Advising Sessions Begin',
+  },
+  {
+    date: 'Sep 18, 2026',
+    category: 'Research',
+    title: 'Annual Interdisciplinary Undergraduate Research Symposium',
+  },
+];
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#F7F4ED] text-[#252622] flex flex-col">
-      <header className="border-b border-[#E5E0D5] bg-[#FFFDF7]/80 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <span className="h-8 w-8 rounded-lg bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope]">
+      {/* Top Academic Notice Strip */}
+      <div className="bg-[#34372F] text-[#F7F4ED] text-xs py-2 px-4 text-center tracking-wide">
+        Fall 2026 Admissions Open &middot; Returning students may sign in to the{' '}
+        <Link to="/login" className="underline decoration-[#D5AD61] underline-offset-4 hover:text-[#D5AD61]">
+          Academic Portal
+        </Link>{' '}
+        for course registration.
+      </div>
+
+      {/* College Header */}
+      <header className="border-b border-[#E5E0D5] bg-[#FFFDF7]/90 backdrop-blur-sm sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+          <Link to="/" className="flex items-center gap-2.5 shrink-0">
+            <span className="h-9 w-9 rounded-xl bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope] text-lg">
               E
             </span>
-            <span className="text-lg font-bold font-[Manrope] tracking-tight">
-              EduNexa
-            </span>
-          </div>
-          <nav className="flex items-center gap-3">
+            <div className="leading-tight">
+              <span className="block text-base font-bold font-[Manrope] tracking-tight text-[#252622]">
+                EduNexa College
+              </span>
+              <span className="block text-[10px] uppercase tracking-[0.16em] text-[#6E6E66]">
+                Est. 1998
+              </span>
+            </div>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#6E6E66]">
+            <a href="#academics" className="hover:text-[#252622] transition-colors">
+              Academics
+            </a>
+            <a href="#admissions" className="hover:text-[#252622] transition-colors">
+              Admissions
+            </a>
+            <a href="#notices" className="hover:text-[#252622] transition-colors">
+              Campus Notices
+            </a>
+            <a href="#contact" className="hover:text-[#252622] transition-colors">
+              Contact
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2.5 shrink-0">
             <Link to="/login">
               <Button variant="ghost" size="sm">
-                Sign in
+                Portal Sign In
               </Button>
             </Link>
             <Link to="/register">
               <Button variant="primary" size="sm">
-                Get started
-              </Button>
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-16 sm:py-24">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#89977A]/15 text-[#49553E] text-xs font-semibold tracking-wide uppercase">
-            Student Management System
-          </span>
-          <h1 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-[#252622] leading-[1.12]">
-            Academic administration, thoughtfully organized.
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-[#6E6E66] leading-relaxed">
-            EduNexa brings together administrators, teachers, and students in a
-            calm, editorial workspace built for clarity and everyday reliability.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <Link to="/register">
-              <Button variant="primary" size="lg">
-                Create an account
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </Link>
-            <Link to="/login">
-              <Button variant="outline" size="lg">
-                Sign in to portal
+                New Student / Faculty
               </Button>
             </Link>
           </div>
         </div>
+      </header>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card padding="p-6">
-            <div className="h-10 w-10 rounded-xl bg-[#C76D4E]/12 text-[#C76D4E] flex items-center justify-center mb-4">
-              <Users className="h-5 w-5" aria-hidden="true" />
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="max-w-6xl mx-auto px-6 py-16 sm:py-22">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#89977A]/16 text-[#49553E] text-xs font-semibold tracking-wide uppercase">
+                <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+                Accredited Institution of Higher Learning
+              </span>
+              <h1 className="mt-5 text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-[#252622] leading-[1.1]">
+                Where rigorous inquiry meets purposeful scholarship.
+              </h1>
+              <p className="mt-5 text-base sm:text-lg text-[#6E6E66] leading-relaxed max-w-xl">
+                EduNexa College brings together dedicated faculty, interdisciplinary
+                degree programs, and a vibrant residential campus designed to
+                prepare thoughtful leaders for a changing world.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <Link to="/login">
+                  <Button variant="primary" size="lg">
+                    Access Academic Portal
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </Link>
+                <a href="#academics">
+                  <Button variant="outline" size="lg">
+                    Explore Programs
+                  </Button>
+                </a>
+              </div>
             </div>
-            <h2 className="text-lg font-semibold">Role-Based Portals</h2>
-            <p className="mt-2 text-sm text-[#6E6E66]">
-              Dedicated views and access controls for Admins, Teachers, and Students.
-            </p>
-          </Card>
 
-          <Card padding="p-6">
-            <div className="h-10 w-10 rounded-xl bg-[#89977A]/18 text-[#49553E] flex items-center justify-center mb-4">
-              <BookOpenCheck className="h-5 w-5" aria-hidden="true" />
+            <div className="lg:col-span-5">
+              <div className="bg-[#34372F] text-[#F7F4ED] rounded-2xl p-8 border border-[#252622] shadow-[0_12px_32px_-8px_rgba(37,38,34,0.18)]">
+                <p className="text-xs uppercase tracking-[0.18em] text-[#D5AD61] font-semibold">
+                  Campus Snapshot
+                </p>
+                <h2 className="mt-2 text-2xl font-bold text-[#FFFDF7]">
+                  Fall 2026 Academic Term
+                </h2>
+                <p className="mt-3 text-sm text-[#F7F4ED]/75 leading-relaxed">
+                  Students and faculty can register for portal access to view
+                  course schedules, departmental advisories, and term announcements.
+                </p>
+                <div className="mt-6 pt-6 border-t border-[#F7F4ED]/12 grid grid-cols-2 gap-5">
+                  {STATS.map((item) => (
+                    <div key={item.label}>
+                      <div className="text-2xl font-bold font-[Manrope] text-[#FFFDF7]">
+                        {item.value}
+                      </div>
+                      <div className="text-xs text-[#F7F4ED]/70 mt-0.5">
+                        {item.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-            <h2 className="text-lg font-semibold">Editorial Clarity</h2>
-            <p className="mt-2 text-sm text-[#6E6E66]">
-              Warm neutral surfaces and crisp typography reduce visual fatigue.
-            </p>
-          </Card>
+          </div>
+        </section>
 
-          <Card padding="p-6">
-            <div className="h-10 w-10 rounded-xl bg-[#D5AD61]/20 text-[#7A5B1F] flex items-center justify-center mb-4">
-              <Layers className="h-5 w-5" aria-hidden="true" />
+        {/* Academic Schools */}
+        <section id="academics" className="border-t border-[#E5E0D5] bg-[#FFFDF7]/60 py-16 sm:py-20">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C76D4E]">
+                Academics
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">
+                Four Schools, One Intellectual Community
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#6E6E66]">
+                Undergraduate and graduate curricula built around mentored research,
+                seminar discussions, and practical fieldwork.
+              </p>
             </div>
-            <h2 className="text-lg font-semibold">Built to Scale</h2>
-            <p className="mt-2 text-sm text-[#6E6E66]">
-              Modular MERN architecture ready for courses, attendance, and grading.
-            </p>
-          </Card>
-        </div>
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+              {SCHOOLS.map(({ icon: Icon, title, programs, accent }) => (
+                <Card key={title} padding="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className={`h-11 w-11 rounded-xl flex items-center justify-center shrink-0 ${accent}`}>
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-[#252622]">{title}</h3>
+                      <p className="mt-1.5 text-sm text-[#6E6E66] leading-relaxed">
+                        {programs}
+                      </p>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Admissions & Campus Notices */}
+        <section id="admissions" className="border-t border-[#E5E0D5] py-16 sm:py-20">
+          <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#89977A]">
+                Admissions &amp; Portal
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">
+                Begin Your Journey at EduNexa
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#6E6E66] leading-relaxed">
+                Whether you are an incoming scholar or a visiting faculty member,
+                create your institutional portal account to access academic
+                resources and onboarding checklists.
+              </p>
+              <div className="mt-6 flex items-center gap-3">
+                <Link to="/register">
+                  <Button variant="secondary" size="md">
+                    Register for Portal
+                  </Button>
+                </Link>
+                <Link to="/login">
+                  <Button variant="outline" size="md">
+                    Faculty &amp; Student Login
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            <div id="notices" className="lg:col-span-7">
+              <Card>
+                <div className="flex items-center justify-between pb-4 border-b border-[#E5E0D5]">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-[#C76D4E]" aria-hidden="true" />
+                    <h3 className="text-base font-semibold">Campus Notices &amp; Dates</h3>
+                  </div>
+                  <span className="text-xs text-[#6E6E66]">Registrar Office</span>
+                </div>
+                <ul className="divide-y divide-[#E5E0D5]">
+                  {NOTICES.map((notice) => (
+                    <li key={notice.title} className="py-4 first:pt-4 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C76D4E]">
+                          {notice.category}
+                        </span>
+                        <p className="text-sm font-medium text-[#252622] mt-0.5">
+                          {notice.title}
+                        </p>
+                      </div>
+                      <span className="text-xs font-medium text-[#6E6E66] shrink-0">
+                        {notice.date}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </div>
+          </div>
+        </section>
       </main>
+
+      {/* College Footer */}
+      <footer id="contact" className="border-t border-[#E5E0D5] bg-[#34372F] text-[#F7F4ED]">
+        <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="h-8 w-8 rounded-lg bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope]">
+                E
+              </span>
+              <span className="text-lg font-bold font-[Manrope] text-[#FFFDF7]">
+                EduNexa College
+              </span>
+            </div>
+            <p className="mt-3 text-xs text-[#F7F4ED]/70 leading-relaxed max-w-xs">
+              Committed to academic rigor, inclusive community, and lifelong
+              intellectual curiosity since 1998.
+            </p>
+          </div>
+
+          <div className="text-xs space-y-2.5 text-[#F7F4ED]/80">
+            <p className="font-semibold text-[#FFFDF7] uppercase tracking-wider text-[11px]">
+              Campus &amp; Registrar
+            </p>
+            <p className="flex items-center gap-2">
+              <MapPin className="h-3.5 w-3.5 text-[#D5AD61]" aria-hidden="true" />
+              240 University Avenue, Academic District
+            </p>
+            <p className="flex items-center gap-2">
+              <Mail className="h-3.5 w-3.5 text-[#D5AD61]" aria-hidden="true" />
+              admissions@edunexa.edu
+            </p>
+            <p className="flex items-center gap-2">
+              <Users className="h-3.5 w-3.5 text-[#D5AD61]" aria-hidden="true" />
+              Office Hours: Mon – Fri, 9:00 AM – 5:00 PM
+            </p>
+          </div>
+
+          <div className="text-xs space-y-2 text-[#F7F4ED]/80">
+            <p className="font-semibold text-[#FFFDF7] uppercase tracking-wider text-[11px]">
+              Quick Links
+            </p>
+            <div className="flex flex-col gap-1.5">
+              <a href="#academics" className="hover:text-[#D5AD61] transition-colors">
+                Academic Schools
+              </a>
+              <Link to="/login" className="hover:text-[#D5AD61] transition-colors">
+                Student &amp; Faculty Portal
+              </Link>
+              <Link to="/register" className="hover:text-[#D5AD61] transition-colors">
+                Portal Registration
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-[#F7F4ED]/10 py-4 px-6 text-center text-[11px] text-[#F7F4ED]/60">
+          &copy; {new Date().getFullYear()} EduNexa College. All rights reserved.
+        </div>
+      </footer>
     </div>
   );
 }

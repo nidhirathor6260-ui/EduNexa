@@ -1,22 +1,26 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  LogOut,
   Shield,
   BookOpen,
   GraduationCap,
   CheckCircle2,
   CalendarDays,
-  ArrowLeft,
+  Users,
+  UserCheck,
+  BookMarked,
+  ArrowRight,
+  Loader2,
 } from 'lucide-react';
+import PortalHeader from '../components/layout/PortalHeader.jsx';
 import Card from '../components/ui/Card.jsx';
 import Button from '../components/ui/Button.jsx';
+import Alert from '../components/ui/Alert.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { adminService } from '../services/api.js';
 
 const ROLE_META = {
   Admin: {
-    badge: 'bg-[#C76D4E]/12 text-[#9B492E]',
-    label: 'Administration',
     icon: Shield,
     heading: 'Office of the Registrar',
     summary:
@@ -28,8 +32,6 @@ const ROLE_META = {
     ],
   },
   Teacher: {
-    badge: 'bg-[#89977A]/18 text-[#49553E]',
-    label: 'Faculty',
     icon: BookOpen,
     heading: 'Faculty Academic Portal',
     summary:
@@ -41,8 +43,6 @@ const ROLE_META = {
     ],
   },
   Student: {
-    badge: 'bg-[#D5AD61]/22 text-[#7A5B1F]',
-    label: 'Student',
     icon: GraduationCap,
     heading: 'Student Academic Portal',
     summary:
@@ -56,74 +56,133 @@ const ROLE_META = {
 };
 
 export default function DashboardPage() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'Admin';
+
+  const [stats, setStats] = useState(null);
+  const [statsLoading, setStatsLoading] = useState(isAdmin);
+  const [statsError, setStatsError] = useState('');
+
+  useEffect(() => {
+    if (!isAdmin) return;
+
+    let isMounted = true;
+    const fetchStats = async () => {
+      setStatsLoading(true);
+      setStatsError('');
+      try {
+        const data = await adminService.getStats();
+        if (isMounted) setStats(data.stats);
+      } catch (error) {
+        if (isMounted) {
+          setStatsError(
+            error.response?.data?.message || 'Unable to load institutional statistics.'
+          );
+        }
+      } finally {
+        if (isMounted) setStatsLoading(false);
+      }
+    };
+
+    fetchStats();
+    return () => {
+      isMounted = false;
+    };
+  }, [isAdmin]);
 
   const meta = ROLE_META[user?.role] || ROLE_META.Student;
-  const RoleIcon = meta.icon;
 
-  const handleLogout = async () => {
-    setIsLoggingOut(true);
-    await logout();
-    navigate('/login', { replace: true });
-  };
+  const statCards = [
+    {
+      label: 'Total Students',
+      value: stats?.totalStudents ?? 0,
+      icon: Users,
+      accent: 'bg-[#C76D4E]/12 text-[#C76D4E]',
+    },
+    {
+      label: 'Active Students',
+      value: stats?.activeStudents ?? 0,
+      icon: UserCheck,
+      accent: 'bg-[#89977A]/18 text-[#49553E]',
+    },
+    {
+      label: 'Total Teachers',
+      value: stats?.totalTeachers ?? 0,
+      icon: BookOpen,
+      accent: 'bg-[#D5AD61]/22 text-[#7A5B1F]',
+    },
+    {
+      label: 'Total Courses',
+      value: stats?.totalCourses ?? 0,
+      icon: BookMarked,
+      accent: 'bg-[#34372F]/10 text-[#34372F]',
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-[#F7F4ED] text-[#252622]">
-      <header className="border-b border-[#E5E0D5] bg-[#FFFDF7]">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Link to="/" className="flex items-center gap-2.5">
-              <span className="h-8 w-8 rounded-lg bg-[#C76D4E] text-[#FFFDF7] flex items-center justify-center font-bold font-[Manrope] text-xs">
-                ABES
-              </span>
-              <span className="text-lg font-bold font-[Manrope] tracking-tight">
-                ABES Engineering College
-              </span>
-            </Link>
-            <Link
-              to="/"
-              className="hidden sm:inline-flex items-center gap-1 text-xs text-[#6E6E66] hover:text-[#252622] transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              College Website
-            </Link>
+      <PortalHeader />
+
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#89977A]">
+              {meta.heading}
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight">
+              Welcome, {user?.fullName}
+            </h1>
+            <p className="mt-2 text-sm text-[#6E6E66]">{meta.summary}</p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden md:inline-block text-xs text-[#6E6E66] mr-1">
-              Fall 2026 Term
-            </span>
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${meta.badge}`}
-            >
-              <RoleIcon className="h-3.5 w-3.5" aria-hidden="true" />
-              {meta.label}
-            </span>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleLogout}
-              isLoading={isLoggingOut}
-            >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
-              Sign out
-            </Button>
-          </div>
+          {isAdmin && (
+            <Link to="/admin/students">
+              <Button variant="primary" size="md">
+                Manage Students
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </Link>
+          )}
         </div>
-      </header>
 
-      <main className="max-w-5xl mx-auto px-6 py-12">
-        <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#89977A]">
-            {meta.heading}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight">
-            Welcome, {user?.fullName}
-          </h1>
-          <p className="mt-2 text-sm text-[#6E6E66]">{meta.summary}</p>
-        </div>
+        {isAdmin && (
+          <section className="mb-8" aria-label="Institutional Statistics">
+            {statsError && <Alert variant="error" message={statsError} className="mb-6" />}
+
+            {statsLoading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {[1, 2, 3, 4].map((item) => (
+                  <Card key={item} padding="p-6">
+                    <div className="flex items-center gap-3 text-[#6E6E66] text-sm">
+                      <Loader2 className="h-4 w-4 animate-spin text-[#C76D4E]" />
+                      <span>Loading metric...</span>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {statCards.map(({ label, value, icon: Icon, accent }) => (
+                  <Card key={label} padding="p-6">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6E66]">
+                        {label}
+                      </span>
+                      <div
+                        className={`h-9 w-9 rounded-xl flex items-center justify-center ${accent}`}
+                      >
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                    </div>
+                    <p className="mt-3 text-3xl font-bold font-[Manrope] text-[#252622]">
+                      {value}
+                    </p>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card>
@@ -139,7 +198,7 @@ export default function DashboardPage() {
               </div>
               <div className="flex justify-between py-2 border-b border-[#E5E0D5]">
                 <dt className="text-[#6E6E66]">Portal Role</dt>
-                <dd className="font-medium">{meta.label}</dd>
+                <dd className="font-medium">{user?.role === 'Teacher' ? 'Faculty' : user?.role}</dd>
               </div>
               <div className="flex justify-between py-2">
                 <dt className="text-[#6E6E66]">Account Standing</dt>

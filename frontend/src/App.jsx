@@ -6,6 +6,8 @@ import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
+import StudentsPage from './pages/StudentsPage.jsx';
+import StudentDetailsPage from './pages/StudentDetailsPage.jsx';
 
 function App() {
   return (
@@ -20,6 +22,8 @@ function App() {
 
           <Route element={<RoleRoute allowedRoles={['Admin']} />}>
             <Route path="/admin" element={<DashboardPage />} />
+            <Route path="/admin/students" element={<StudentsPage />} />
+            <Route path="/admin/students/:id" element={<StudentDetailsPage />} />
           </Route>
 
           <Route element={<RoleRoute allowedRoles={['Teacher']} />}>

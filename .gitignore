@@ -37,3 +37,6 @@ Thumbs.db
 # Testing & coverage
 coverage/
 .nyc_output/
+
+# Uploaded files
+backend/uploads/

@@ -6,6 +6,7 @@ import {
   getStudentById,
   updateStudent,
   deleteStudent,
+  getMyStudentDashboard,
 } from '../controllers/studentController.js';
 import {
   DEPARTMENTS,
@@ -84,6 +85,8 @@ const studentValidation = [
     .isIn(ENROLLMENT_STATUSES)
     .withMessage('Invalid enrollment status.'),
 ];
+
+router.get('/me/dashboard', protect, authorizeRoles('Student'), getMyStudentDashboard);
 
 router.use(protect, authorizeRoles('Admin'));
 

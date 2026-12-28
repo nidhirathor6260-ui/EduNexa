@@ -1,5 +1,11 @@
 import mongoose from 'mongoose';
 import Student from '../models/Student.js';
+import Course from '../models/Course.js';
+import Attendance from '../models/Attendance.js';
+import Assignment from '../models/Assignment.js';
+import Submission from '../models/Submission.js';
+import Result from '../models/Result.js';
+import Notice from '../models/Notice.js';
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -269,6 +275,106 @@ export const deleteStudent = async (req, res, next) => {
     return res.status(200).json({
       success: true,
       message: 'Student record deleted successfully.',
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+export const getMyStudentDashboard = async (req, res, next) => {
+  try {
+    const student = await Student.findOne({
+      $or: [{ user: req.user._id }, { email: req.user.email }],
+    });
+
+    const now = new Date();
+    const noticeFilter = {
+      status: 'Published',
+      targetRole: { $in: ['All', 'Student'] },
+      publishDate: { $lte: now },
+      $or: [{ expiryDate: null }, { expiryDate: { $gte: now } }],
+    };
+
+    if (!student) {
+      const latestNotices = await Notice.find(noticeFilter)
+        .sort({ publishDate: -1 })
+        .limit(5);
+      return res.status(200).json({
+        success: true,
+        studentProfile: null,
+        stats: {
+          enrolledCourses: 0,
+          attendancePercentage: 0,
+          pendingAssignments: 0,
+          publishedResults: 0,
+        },
+        courses: [],
+        upcomingAssignments: [],
+        recentResults: [],
+        latestNotices,
+      });
+    }
+
+    const courses = await Course.find({ enrolledStudents: student._id })
+      .populate('assignedTeachers', 'fullName email')
+      .sort({ semester: 1 });
+    const courseIds = courses.map((c) => c._id);
+
+    const [attendanceRecords, assignments, submissions, results, latestNotices] =
+      await Promise.all([
+        Attendance.find({ student: student._id }),
+        Assignment.find({
+          course: { $in: courseIds },
+          status: 'Active',
+        })
+          .populate('course', 'courseName courseCode')
+          .sort({ dueDate: 1 }),
+        Submission.find({ student: student._id }),
+        Result.find({ student: student._id })
+          .populate({
+            path: 'examination',
+            match: { isPublished: true },
+            populate: { path: 'course', select: 'courseName courseCode' },
+          })
+          .sort({ createdAt: -1 }),
+        Notice.find({
+          ...noticeFilter,
+          targetDepartment: { $in: ['All', student.department] },
+        })
+          .sort({ publishDate: -1 })
+          .limit(5),
+      ]);
+
+    const attTotal = attendanceRecords.length;
+    const attPresent = attendanceRecords.filter(
+      (r) => r.status === 'Present' || r.status === 'Late'
+    ).length;
+    const attendancePercentage =
+      attTotal > 0 ? Math.round((attPresent / attTotal) * 1000) / 10 : 0;
+
+    const submittedSet = new Set(submissions.map((s) => s.assignment.toString()));
+    const pendingAssignments = assignments.filter(
+      (a) => !submittedSet.has(a._id.toString())
+    );
+    const upcomingAssignments = pendingAssignments
+      .filter((a) => new Date(a.dueDate) >= now)
+      .slice(0, 5);
+
+    const publishedResults = results.filter((r) => Boolean(r.examination));
+
+    return res.status(200).json({
+      success: true,
+      studentProfile: student,
+      stats: {
+        enrolledCourses: courses.length,
+        attendancePercentage,
+        pendingAssignments: pendingAssignments.length,
+        publishedResults: publishedResults.length,
+      },
+      courses,
+      upcomingAssignments,
+      recentResults: publishedResults.slice(0, 5),
+      latestNotices,
     });
   } catch (error) {
     return next(error);

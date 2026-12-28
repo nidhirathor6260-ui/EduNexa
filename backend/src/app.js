@@ -13,6 +13,7 @@ import assignmentRoutes from './routes/assignmentRoutes.js';
 import examRoutes from './routes/examRoutes.js';
 import noticeRoutes from './routes/noticeRoutes.js';
 import profileRoutes from './routes/profileRoutes.js';
+import searchRoutes from './routes/searchRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 const app = express();
@@ -60,6 +61,7 @@ app.use('/api/assignments', assignmentRoutes);
 app.use('/api/exams', examRoutes);
 app.use('/api/notices', noticeRoutes);
 app.use('/api/profile', profileRoutes);
+app.use('/api/search', searchRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

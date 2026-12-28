@@ -1,4 +1,6 @@
 import Student from '../models/Student.js';
+import Teacher from '../models/Teacher.js';
+import Course from '../models/Course.js';
 import User from '../models/User.js';
 
 export const getAdminStats = async (req, res, next) => {
@@ -6,14 +8,16 @@ export const getAdminStats = async (req, res, next) => {
     const [
       totalStudents,
       activeStudents,
-      totalTeachers,
-      distinctCourses,
+      teacherRecordsCount,
+      teacherUsersCount,
+      totalCourses,
       departmentBreakdown,
     ] = await Promise.all([
       Student.countDocuments(),
       Student.countDocuments({ enrollmentStatus: 'Active' }),
+      Teacher.countDocuments(),
       User.countDocuments({ role: 'Teacher' }),
-      Student.distinct('course'),
+      Course.countDocuments(),
       Student.aggregate([
         { $group: { _id: '$department', count: { $sum: 1 } } },
         { $sort: { count: -1, _id: 1 } },
@@ -25,8 +29,8 @@ export const getAdminStats = async (req, res, next) => {
       stats: {
         totalStudents,
         activeStudents,
-        totalTeachers,
-        totalCourses: distinctCourses.length,
+        totalTeachers: Math.max(teacherRecordsCount, teacherUsersCount),
+        totalCourses,
         departmentBreakdown: departmentBreakdown.map((item) => ({
           department: item._id,
           count: item.count,
